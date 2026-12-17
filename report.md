@@ -202,4 +202,16 @@ docker compose up -d   # 然后打开 http://localhost:3000
 
 ## 10 验证 {#verify}
 
-（部署后填写）
+| 检查项 | 结果 | 时间（上海时间） |
+|---|---|---|
+| curl HEAD https://wulinjun007.github.io/chat-10-ai-work-benchmark/ | HTTP/2 200 | 2026-12-17 15:14 |
+| 线上文件与本地逐字节一致（index.html / app.js / styles.css 的 md5） | 3/3 一致 | 2026-12-17 15:15 |
+| 核心逻辑单元测试 node tests/core.test.js | 20/20 通过 | 2026-12-17 15:16 |
+| 线上页面交互测试（Playwright 无头，tests/ui.interact.mjs） | 14/14 通过，无脚本报错 | 2026-12-17 15:16 |
+| 横向溢出（1366px 桌面 / 390px 手机） | 0 / 0 像素 | 2026-12-17 15:16 |
+| deai_check.py 去 AI 味扫描 | 0 个问题 | 2026-12-17 15:05 |
+| 部署方式 | public 仓库，Pages 来自 gh-pages 分支根目录，无 Actions，含 .nojekyll；首次上线提交 5b531c7 | 2026-12-17 15:13 |
+| Top3 试跑 | inspect_ai、promptfoo 实测通过；langfuse 实测受限（无 Docker）；加试 lm-eval 实测通过 | 2026-12-17 14:55 |
+| 仓库核验 | 17 个仓库最新提交与许可证逐个读取 | 2026-12-17 14:40–14:55 |
+
+没有验证的：真实模型或真实业务数据上的效果；案例数字的逐条一手核验（见 01 与 03）。

@@ -804,4 +804,60 @@ docker compose up -d   # 然后打开 http://localhost:3000
 </tr>
 </tbody>
 </table></div></div></section><section id="verify" class="doc grid"><div class="lab"><span class="big">10</span></div><div class="main"><h2>验证</h2>
-<p>（部署后填写）</p></div></section></main><footer class="grid"><div class="lab"></div><div class="main">对话 10 · 整理于 2026-12-17（上海时间）· 运行数据为虚构示例 · 代码 MIT</div></footer><script src="lib/bench-data.js"></script><script src="lib/bench-core.js"></script><script src="app.js"></script></body></html>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>结果</th>
+<th>时间（上海时间）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>curl HEAD https://wulinjun007.github.io/chat-10-ai-work-benchmark/</td>
+<td>HTTP/2 200</td>
+<td>2026-12-17 15:14</td>
+</tr>
+<tr>
+<td>线上文件与本地逐字节一致（index.html / app.js / styles.css 的 md5）</td>
+<td>3/3 一致</td>
+<td>2026-12-17 15:15</td>
+</tr>
+<tr>
+<td>核心逻辑单元测试 node tests/core.test.js</td>
+<td>20/20 通过</td>
+<td>2026-12-17 15:16</td>
+</tr>
+<tr>
+<td>线上页面交互测试（Playwright 无头，tests/ui.interact.mjs）</td>
+<td>14/14 通过，无脚本报错</td>
+<td>2026-12-17 15:16</td>
+</tr>
+<tr>
+<td>横向溢出（1366px 桌面 / 390px 手机）</td>
+<td>0 / 0 像素</td>
+<td>2026-12-17 15:16</td>
+</tr>
+<tr>
+<td>deai_check.py 去 AI 味扫描</td>
+<td>0 个问题</td>
+<td>2026-12-17 15:05</td>
+</tr>
+<tr>
+<td>部署方式</td>
+<td>public 仓库，Pages 来自 gh-pages 分支根目录，无 Actions，含 .nojekyll；首次上线提交 5b531c7</td>
+<td>2026-12-17 15:13</td>
+</tr>
+<tr>
+<td>Top3 试跑</td>
+<td>inspect_ai、promptfoo 实测通过；langfuse 实测受限（无 Docker）；加试 lm-eval 实测通过</td>
+<td>2026-12-17 14:55</td>
+</tr>
+<tr>
+<td>仓库核验</td>
+<td>17 个仓库最新提交与许可证逐个读取</td>
+<td>2026-12-17 14:40–14:55</td>
+</tr>
+</tbody>
+</table></div>
+<p>没有验证的：真实模型或真实业务数据上的效果；案例数字的逐条一手核验（见 01 与 03）。</p></div></section></main><footer class="grid"><div class="lab"></div><div class="main">对话 10 · 整理于 2026-12-17（上海时间）· 运行数据为虚构示例 · 代码 MIT</div></footer><script src="lib/bench-data.js"></script><script src="lib/bench-core.js"></script><script src="app.js"></script></body></html>
