@@ -1,0 +1,26 @@
+// node tests/core.test.js
+const assert = require("assert");
+const C = require("../lib/bench-core.js");
+const { TASKS, RUNS, COND } = require("../lib/bench-data.js");
+let pass = 0, fail = 0; const t = (n, f) => { try { f(); pass++; console.log("ok -", n); } catch (e) { fail++; console.log("FAIL -", n, e.message); } };
+t("14 张任务卡、7 类各 2 张", () => { assert.strictEqual(TASKS.length, 14); C.CATS.forEach(c => assert.strictEqual(TASKS.filter(x => x.cat === c).length, 2, c)); });
+t("每张卡都有隐藏缺陷和典型失败", () => TASKS.forEach(x => { assert.ok(x.defect && x.failure && x.rule, x.id); }));
+t("编号不重复", () => assert.strictEqual(new Set(TASKS.map(x => x.id)).size, 14));
+t("FNV-1a 已知值", () => { assert.strictEqual(C.fnv1a(""), "811c9dc5"); assert.strictEqual(C.fnv1a("a"), "e40c292c"); });
+t("改一个字指纹就变", () => { const a = Object.assign({}, TASKS[0]); const b = Object.assign({}, a, { rule: a.rule + "。" }); assert.notStrictEqual(C.taskPrint(a), C.taskPrint(b)); });
+t("条件不一致的记录被排除", () => { const s = C.split(RUNS, COND); assert.strictEqual(s.off.length, 1); assert.strictEqual(s.ok.length, 30); });
+t("计分板 3 个模型、各 10 题", () => { const r = C.summarize(C.split(RUNS, COND).ok); assert.strictEqual(r.length, 3); r.forEach(x => assert.strictEqual(x.n, 10)); });
+t("正确率计算", () => { const r = C.summarize(C.split(RUNS, COND).ok); const v2 = r.find(x => x.model === "模型甲 v2"); assert.strictEqual(C.round(v2.acc, 2), 0.85); });
+t("只看正确率时 v2 第一", () => { const r = C.summarize(C.split(RUNS, COND).ok, { w: { acc: 100, time: 0, cost: 0, rework: 0, review: 0 } }); assert.strictEqual(r[0].model, "模型甲 v2"); });
+t("默认权重下示例里便宜的模型乙排第一（演示权重影响）", () => { const r = C.summarize(C.split(RUNS, COND).ok); assert.strictEqual(r[0].model, "模型乙"); });
+t("综合分在 0–100", () => C.summarize(RUNS).forEach(x => assert.ok(x.score >= 0 && x.score <= 100)));
+t("题数不足的不排名、排在最后", () => { const r = C.summarize(RUNS.concat([{ model: "新模型", task: "IR-01", score: 1, minutes: 1, cost: 0.1, rework: 0, review: 1 }])); assert.strictEqual(r[r.length - 1].model, "新模型"); assert.ok(r[r.length - 1].low); });
+t("全错时每答对费用为无穷，不崩", () => { const r = C.summarize([{ model: "x", task: "a", score: 0, minutes: 1, cost: 1, rework: 0, review: 1 }]); assert.ok(!isFinite(r[0].costPerCorrect)); assert.ok(isFinite(r[0].score)); });
+t("v1→v2 逐题对比：变好 3、变差 0", () => { const c = C.compare(C.split(RUNS, COND).ok, "模型甲 v1", "模型甲 v2"); assert.strictEqual(c.better.length, 3); assert.strictEqual(c.worse.length, 0); });
+t("能抓到退步题", () => { const c = C.compare(C.split(RUNS, COND).ok, "模型甲 v2", "模型乙"); assert.ok(c.worse.length >= 1); });
+t("私有题超过 180 天提示轮换", () => { const r = C.rotation(TASKS, "2026-12-17"); assert.deepStrictEqual(r.sort(), ["DC-02", "DG-02", "IR-02"]); });
+t("CSV 往返不丢数据", () => { const p = C.parseCSV(C.toCSV(RUNS)); assert.strictEqual(p.runs.length, RUNS.length); assert.strictEqual(p.errors.length, 0); assert.strictEqual(p.runs[5].cost, RUNS[5].cost); });
+t("CSV 引号和逗号", () => { const p = C.parseCSV('model,task,score,minutes,cost,rework,review\n"甲,v1",IR-01,1,2,0.5,0,3\n'); assert.strictEqual(p.runs[0].model, "甲,v1"); });
+t("CSV 缺列报错", () => assert.ok(C.parseCSV("model,task\nA,B").errors[0].includes("缺少列")));
+t("CSV 坏数字跳过并报行号", () => { const p = C.parseCSV("model,task,score,minutes,cost,rework,review\nA,B,1,x,1,0,1\nA,C,2,1,1,0,1\nA,D,1,1,1,0,1"); assert.strictEqual(p.runs.length, 1); assert.strictEqual(p.errors.length, 2); assert.ok(p.errors[0].includes("第 2 行")); });
+console.log("\n" + pass + " passed, " + fail + " failed"); if (fail) process.exit(1);

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260" font-family="Helvetica Neue, Helvetica, Arial, PingFang SC, Noto Sans SC, sans-serif" role="img" aria-label="promptfoo/promptfoo 评分卡">
+<rect width="360" height="260" fill="#ffffff"/><rect x="0" y="0" width="360" height="6" fill="#e30613"/>
+<text x="20" y="34" font-size="13" fill="#666666">#02 · 实测通过</text>
+<text x="20" y="62" font-size="18" font-weight="700" fill="#111111">promptfoo/promptfoo</text>
+<text x="20" y="92" font-size="13" fill="#111111">声明式断言评测，YAML 写用例，支持多模型</text><text x="20" y="110" font-size="13" fill="#111111">并排比较</text>
+<text x="20" y="162" font-size="12" fill="#666666">适配</text><rect x="90" y="150" width="200" height="14" fill="#eeeeee"/><rect x="90" y="150" width="180" height="14" fill="#e30613"/><text x="300" y="162" font-size="12" fill="#111111">36/40</text><text x="20" y="184" font-size="12" fill="#666666">协同</text><rect x="90" y="172" width="200" height="14" fill="#eeeeee"/><rect x="90" y="172" width="160" height="14" fill="#e30613"/><text x="300" y="184" font-size="12" fill="#111111">24/30</text><text x="20" y="206" font-size="12" fill="#666666">追踪恢复</text><rect x="90" y="194" width="200" height="14" fill="#eeeeee"/><rect x="90" y="194" width="170" height="14" fill="#e30613"/><text x="300" y="206" font-size="12" fill="#111111">17/20</text><text x="20" y="228" font-size="12" fill="#666666">维护许可</text><rect x="90" y="216" width="200" height="14" fill="#eeeeee"/><rect x="90" y="216" width="200" height="14" fill="#e30613"/><text x="300" y="228" font-size="12" fill="#111111">10/10</text>
+<text x="340" y="62" font-size="30" font-weight="700" text-anchor="end" fill="#e30613">87</text>
+<text x="20" y="250" font-size="11" fill="#666666">MIT · 最新提交 3b1fd4b · 2026-12-17 14:31 上海时间</text>
+</svg>

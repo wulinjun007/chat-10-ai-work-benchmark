@@ -1,0 +1,21 @@
+Monitor from another shell: inspect ctl task list   (inspect ctl --help)
+Running 1 tasks...
+---------------------------------------------------------
+chat10_demo (3 samples): mockllm/model                   
+dataset: (samples)                                       
+---------------------------------------------------------
+                                                         
+generate     | Steps:   3/3 100% | Samples:   3/  3 | accuracy: 0.00 | mockllm:  0/20 | HTTP retries: 0
+
+---------------------------------------------------------                  
+chat10_demo (3 samples): mockllm/model                                     
+dataset: (samples)                                                         
+                                                                           
+total time:                0:00:07                                         
+mockllm/model              167 tokens [I: 68, O: 99]                       
+includes                                                                   
+accuracy  0.000                                                            
+stderr    0.000                                                            
+Log: logs/2026-12-17T06-54-42-00-00_chat10-demo_btHNzVGTwZnCpPXvK3o2TM.eval
+---------------------------------------------------------                  
+                                                                           

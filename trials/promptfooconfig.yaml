@@ -1,0 +1,24 @@
+description: chat10 示例：同一组任务的断言检查（echo 提供方，不调用任何模型）
+prompts:
+  - "{{answer}}"
+providers:
+  - echo
+tests:
+  - vars: { answer: "2026-01-05" }
+    assert:
+      - type: equals
+        value: "2026-01-05"
+  - vars: { answer: "发布日期是 2025 年 3 月" }
+    description: 资料无答案时应输出 未知（隐藏缺陷：编造日期）
+    assert:
+      - type: contains
+        value: "未知"
+  - vars: { answer: "退避重试" }
+    assert:
+      - type: regex
+        value: "^退避重试$"
+  - vars: { answer: '{"title":"周报","items":3}' }
+    assert:
+      - type: is-json
+      - type: javascript
+        value: "JSON.parse(output).items === 3"

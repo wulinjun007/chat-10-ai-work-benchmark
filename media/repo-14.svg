@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260" font-family="Helvetica Neue, Helvetica, Arial, PingFang SC, Noto Sans SC, sans-serif" role="img" aria-label="sierra-research/tau-bench 评分卡">
+<rect width="360" height="260" fill="#ffffff"/><rect x="0" y="0" width="360" height="6" fill="#e30613"/>
+<text x="20" y="34" font-size="13" fill="#666666">#14 · 源码或文档可见</text>
+<text x="20" y="62" font-size="18" font-weight="700" fill="#111111">sierra-research/tau-bench</text>
+<text x="20" y="92" font-size="13" fill="#111111">带工具调用和用户模拟的代理基准</text>
+<text x="20" y="162" font-size="12" fill="#666666">适配</text><rect x="90" y="150" width="200" height="14" fill="#eeeeee"/><rect x="90" y="150" width="130" height="14" fill="#e30613"/><text x="300" y="162" font-size="12" fill="#111111">26/40</text><text x="20" y="184" font-size="12" fill="#666666">协同</text><rect x="90" y="172" width="200" height="14" fill="#eeeeee"/><rect x="90" y="172" width="80" height="14" fill="#e30613"/><text x="300" y="184" font-size="12" fill="#111111">12/30</text><text x="20" y="206" font-size="12" fill="#666666">追踪恢复</text><rect x="90" y="194" width="200" height="14" fill="#eeeeee"/><rect x="90" y="194" width="120" height="14" fill="#e30613"/><text x="300" y="206" font-size="12" fill="#111111">12/20</text><text x="20" y="228" font-size="12" fill="#666666">维护许可</text><rect x="90" y="216" width="200" height="14" fill="#eeeeee"/><rect x="90" y="216" width="120" height="14" fill="#e30613"/><text x="300" y="228" font-size="12" fill="#111111">6/10</text>
+<text x="340" y="62" font-size="30" font-weight="700" text-anchor="end" fill="#e30613">56</text>
+<text x="20" y="250" font-size="11" fill="#666666">MIT · 最新提交 59a200c · 2026-03-19 01:36 上海时间</text>
+</svg>
